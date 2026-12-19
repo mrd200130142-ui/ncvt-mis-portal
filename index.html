@@ -648,4 +648,47 @@
         totals.edMax += y.edMax; totals.edSec += y.edSec;
         totals.tpMax += y.tpMax; totals.tpSec += y.tpSec;
         totals.faMax += y.faMax; totals.faSec += y.faSec;
-        totals.allMax += rowMax; totals
+                totals.allMax += rowMax; totals.allSec += rowSec;
+
+        rowsHtml += `
+          <tr>
+            <td>${y.sno}</td>
+            <td><strong>${y.label}</strong></td>
+            <td>${y.ttMax}</td><td>${y.ttSec}</td>
+            <td>${y.esMax}</td><td>${y.esSec}</td>
+            <td>${y.wcsMax}</td><td>${y.wcsSec}</td>
+            <td>${y.edMax}</td><td>${y.edSec}</td>
+            <td>${y.tpMax}</td><td>${y.tpSec}</td>
+            <td>${y.faMax}</td><td>${y.faSec}</td>
+            <td>${rowMax}</td><td>${rowSec}</td>
+          </tr>`;
+      });
+
+      rowsHtml += `
+        <tr class="total-row">
+          <td></td>
+          <td>Total</td>
+          <td>${totals.ttMax}</td><td>${totals.ttSec}</td>
+          <td>${totals.esMax}</td><td>${totals.esSec}</td>
+          <td>${totals.wcsMax}</td><td>${totals.wcsSec}</td>
+          <td>${totals.edMax}</td><td>${totals.edSec}</td>
+          <td>${totals.tpMax}</td><td>${totals.tpSec}</td>
+          <td>${totals.faMax}</td><td>${totals.faSec}</td>
+          <td>${totals.allMax}</td><td>${totals.allSec}</td>
+        </tr>`;
+
+      document.getElementById("rMarksBody").innerHTML = rowsHtml;
+
+      document.getElementById("searchWrap").classList.add("hidden");
+      document.getElementById("resultWrap").classList.remove("hidden");
+    }
+
+    function backToSearch() {
+      document.getElementById("resultWrap").classList.add("hidden");
+      document.getElementById("searchWrap").classList.remove("hidden");
+      document.getElementById("rollInput").value = "";
+    }
+  </script>
+</body>
+</html>
+
